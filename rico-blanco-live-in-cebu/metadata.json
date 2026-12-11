@@ -1,0 +1,6 @@
+{
+  "name": "Rico Blanco Live in Cebu",
+  "description": "Proposed one-night vintage rock concert experience at SM Seaside Cebu Arena, presented by Golden Stage Events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
