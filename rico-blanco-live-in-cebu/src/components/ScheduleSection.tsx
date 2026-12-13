@@ -135,7 +135,9 @@ export default function ScheduleSection() {
                         speed={9}
                         scaleRange={[1.14, 1.05]}
                         className="aspect-[16/9] w-full bg-obsidian sm:aspect-[16/7]"
-                        imgClassName="h-full w-full object-cover opacity-85"
+                        imgClassName={`h-full w-full object-cover opacity-85 ${
+                          item.isMainSet ? 'object-[50%_22%]' : ''
+                        }`}
                       />
                     </div>
                   )}

@@ -75,38 +75,26 @@ export default function OrganizerContactFooter({
 
     setIsSubmitting(true);
     try {
-      const formData = new FormData();
-      formData.append('name', trimmedName);
-      formData.append('email', trimmedEmail);
-      formData.append('message', trimmedMessage);
-      formData.append('_subject', `Event Inquiry — Rico Blanco Live in Cebu (${trimmedName})`);
-      formData.append('_replyto', trimmedEmail);
-      formData.append('_template', 'table');
-      formData.append('_captcha', 'false');
-
       const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: formData,
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          _subject: `Event Inquiry — Rico Blanco Live in Cebu (${trimmedName})`,
+          _replyto: trimmedEmail,
+          _template: 'table',
+          _captcha: 'false',
+        }),
       });
 
       const data = await response.json().catch(() => null);
-      const isSuccess =
-        response.ok &&
-        data &&
-        (data.success === true || data.success === 'true');
-
-      if (!isSuccess) {
-        const serverMessage =
-          typeof data?.message === 'string' && data.message.trim().length > 0
-            ? data.message.trim()
-            : null;
-        throw new Error(
-          serverMessage ??
-            `Could not send automatically right now. Please try again or email ${ORGANIZER_EMAIL} directly.`,
-        );
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error(data?.message || 'Unable to send inquiry right now.');
       }
 
       const receipt = {
@@ -130,12 +118,10 @@ export default function OrganizerContactFooter({
       setEmail('');
       setMessage('');
       setErrors({});
-    } catch (err) {
-      const messageText =
-        err instanceof Error && err.message
-          ? err.message
-          : `Could not send automatically right now. Please try again or email ${ORGANIZER_EMAIL} directly.`;
-      setSubmitError(messageText);
+    } catch {
+      setSubmitError(
+        `Could not send automatically right now. Please try again or email ${ORGANIZER_EMAIL} directly.`,
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -297,7 +283,6 @@ export default function OrganizerContactFooter({
                     </label>
                     <input
                       id="inquiry-name"
-                      name="name"
                       type="text"
                       value={name}
                       onChange={(e) => {
@@ -322,7 +307,6 @@ export default function OrganizerContactFooter({
                     </label>
                     <input
                       id="inquiry-email"
-                      name="email"
                       type="email"
                       value={email}
                       onChange={(e) => {
@@ -347,7 +331,6 @@ export default function OrganizerContactFooter({
                     </label>
                     <textarea
                       id="inquiry-message"
-                      name="message"
                       rows={4}
                       value={message}
                       onChange={(e) => {

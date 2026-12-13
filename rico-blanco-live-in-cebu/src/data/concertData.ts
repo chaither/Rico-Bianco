@@ -4,6 +4,7 @@ export const CONCERT_IMAGES = {
   stageSmokeCrimson: '/src/assets/images/stage_smoke_crimson_1797027747839.jpg',
   artistMicGuitar: '/src/assets/images/artist_mic_guitar_1797027748211.jpg',
   artistPortrait: '/src/assets/images/rico_blanco_portrait.jpg',
+  mainPerformance: '/src/assets/images/rico_blanco_live_performance.jpg',
   aboutCrowd: '/src/assets/images/about_live_crowd_1797026924293.jpg',
   experienceRig: '/src/assets/images/experience_stage_rig_1797026924704.jpg',
   merchKeepsake: '/src/assets/images/merch_keepsake_box_1797026924567.jpg',
@@ -218,7 +219,7 @@ export const EVENT_PROGRAM: ProgramItem[] = [
     title: 'Main Performance',
     detail: 'Rico Blanco live in concert—two hours of signature rock anthems, deep cuts, and full-band staging.',
     isMainSet: true,
-    vignetteImage: CONCERT_IMAGES.heroStage,
+    vignetteImage: CONCERT_IMAGES.mainPerformance,
   },
   {
     time: '9:30 PM',
