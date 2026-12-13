@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Disc3, Loader2, Mail, Send, ShieldCheck } from 'lucide-react';
+import { CONCERT_IMAGES } from '../data/concertData';
 
 const ORGANIZER_EMAIL = 'nathanieljurolan20@gmail.com';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORGANIZER_EMAIL}`;
@@ -147,6 +148,28 @@ export default function OrganizerContactFooter({
                 focused on delivering disciplined live entertainment, acoustic excellence, and
                 memorable concert experiences in Cebu.
               </p>
+
+              {/* Organizer & Event Planner Profile Card */}
+              <div className="mt-6 flex items-center gap-4 rounded-sm border border-cream/15 bg-obsidian p-4 sm:gap-5 sm:p-5">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-sm border border-crimson/50 bg-[#181818] sm:h-24 sm:w-24">
+                  <img
+                    src={CONCERT_IMAGES.organizerPortrait}
+                    alt="Nathaniel — Event Planner, Golden Stage Events"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold tracking-[0.18em] text-crimson-bright uppercase">
+                    Event Planner · Organizer
+                  </p>
+                  <h3 className="font-display mt-1 text-2xl font-bold text-cream uppercase">
+                    Nathaniel
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-cream-muted">
+                    Golden Stage Events · Production &amp; Event Planning
+                  </p>
+                </div>
+              </div>
 
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-sm border border-cream/12 bg-obsidian p-5">
@@ -382,17 +405,6 @@ export default function OrganizerContactFooter({
             </p>
             <p className="mt-1 text-xs font-medium tracking-[0.18em] text-cream-muted uppercase">
               ONE-NIGHT CONCERT EXPERIENCE · PLANNED BY NATHANIEL.
-            </p>
-          </div>
-
-          <div className="max-w-md text-xs leading-relaxed text-cream-muted md:text-right">
-            <p>
-              Proposed Venue: SM Seaside Cebu Arena, South Road Properties, Cebu City · Proposed
-              Accommodation: NUSTAR Hotel Cebu.
-            </p>
-            <p className="mt-1">
-              All dates, venues, artist appearances, schedules, merchandise concepts, and
-              illustrative ticket prices are proposed and subject to confirmation.
             </p>
           </div>
         </div>

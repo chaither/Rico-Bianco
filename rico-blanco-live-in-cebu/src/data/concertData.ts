@@ -10,6 +10,7 @@ export const CONCERT_IMAGES = {
   merchKeepsake: '/src/assets/images/merch_keepsake_box_1797026924567.jpg',
   merchWristbandLanyard: '/src/assets/images/merch_lanyard_wristband_1797026925922.jpg',
   finaleCrowd: '/src/assets/images/finale_arena_crowd_1797027750030.jpg',
+  organizerPortrait: '/src/assets/images/organizer_nathaniel.png',
 } as const;
 
 export interface EventDetailItem {
