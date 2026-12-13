@@ -1,5 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Disc3, Mail, Send, ShieldCheck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Disc3, Loader2, Mail, Send, ShieldCheck } from 'lucide-react';
+
+const ORGANIZER_EMAIL = 'nathanieljurolan20@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORGANIZER_EMAIL}`;
 
 interface OrganizerContactFooterProps {
   prefilledSubject: string;
@@ -25,6 +28,8 @@ export default function OrganizerContactFooter({
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedReceipt, setSubmittedReceipt] = useState<{
     name: string;
     email: string;
@@ -57,33 +62,83 @@ export default function OrganizerContactFooter({
     return nextErrors;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
+    setSubmitError(null);
     if (Object.keys(validationErrors).length > 0) return;
 
-    const receipt = {
-      name: name.trim(),
-      email: email.trim(),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
 
+    setIsSubmitting(true);
     try {
-      const existing = JSON.parse(localStorage.getItem('gse_concert_inquiries') || '[]');
-      localStorage.setItem(
-        'gse_concert_inquiries',
-        JSON.stringify([{ ...receipt, message: message.trim() }, ...existing].slice(0, 5)),
-      );
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
+      const formData = new FormData();
+      formData.append('name', trimmedName);
+      formData.append('email', trimmedEmail);
+      formData.append('message', trimmedMessage);
+      formData.append('_subject', `Event Inquiry — Rico Blanco Live in Cebu (${trimmedName})`);
+      formData.append('_replyto', trimmedEmail);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
 
-    setSubmittedReceipt(receipt);
-    setName('');
-    setEmail('');
-    setMessage('');
-    setErrors({});
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => null);
+      const isSuccess =
+        response.ok &&
+        data &&
+        (data.success === true || data.success === 'true');
+
+      if (!isSuccess) {
+        const serverMessage =
+          typeof data?.message === 'string' && data.message.trim().length > 0
+            ? data.message.trim()
+            : null;
+        throw new Error(
+          serverMessage ??
+            `Could not send automatically right now. Please try again or email ${ORGANIZER_EMAIL} directly.`,
+        );
+      }
+
+      const receipt = {
+        name: trimmedName,
+        email: trimmedEmail,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem('gse_concert_inquiries') || '[]');
+        localStorage.setItem(
+          'gse_concert_inquiries',
+          JSON.stringify([{ ...receipt, message: trimmedMessage }, ...existing].slice(0, 5)),
+        );
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+
+      setSubmittedReceipt(receipt);
+      setName('');
+      setEmail('');
+      setMessage('');
+      setErrors({});
+    } catch (err) {
+      const messageText =
+        err instanceof Error && err.message
+          ? err.message
+          : `Could not send automatically right now. Please try again or email ${ORGANIZER_EMAIL} directly.`;
+      setSubmitError(messageText);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -137,7 +192,12 @@ export default function OrganizerContactFooter({
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-crimson-bright" />
-                  <span className="break-all">inquiries@goldenstageevents.ph (Proposed Desk)</span>
+                  <a
+                    href={`mailto:${ORGANIZER_EMAIL}`}
+                    className="break-all transition-colors hover:text-cream"
+                  >
+                    {ORGANIZER_EMAIL}
+                  </a>
                 </div>
                 <p className="text-xs text-cream-muted/80">
                   Submitting an inquiry registers interest only and does not book tickets.
@@ -194,12 +254,35 @@ export default function OrganizerContactFooter({
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cream" />
                     <div className="text-sm text-cream-muted">
                       <p className="font-semibold text-cream">
-                        Inquiry Recorded for {submittedReceipt.name}
+                        Inquiry Sent for {submittedReceipt.name}
                       </p>
                       <p className="mt-1">
-                        Logged at {submittedReceipt.timestamp} for {submittedReceipt.email}. Thank
-                        you for connecting with Golden Stage Events.
+                        Delivered at {submittedReceipt.timestamp} from {submittedReceipt.email} to{' '}
+                        <span className="text-cream">{ORGANIZER_EMAIL}</span>. Thank you for
+                        connecting with Golden Stage Events.
                       </p>
+                    </div>
+                  </div>
+                )}
+
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="mt-6 flex items-start gap-3 rounded-sm border border-crimson-bright/60 bg-[#180A0C] p-4"
+                  >
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-crimson-bright" />
+                    <div className="text-sm text-cream-muted">
+                      <p className="text-cream">{submitError}</p>
+                      <a
+                        href={`mailto:${ORGANIZER_EMAIL}?subject=${encodeURIComponent(
+                          `Event Inquiry — Rico Blanco Live in Cebu (${name.trim() || 'Guest'})`,
+                        )}&body=${encodeURIComponent(
+                          `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+                        )}`}
+                        className="mt-2 inline-block text-xs font-semibold tracking-wider text-crimson-bright uppercase underline underline-offset-4 hover:text-cream"
+                      >
+                        Open in Mail App
+                      </a>
                     </div>
                   </div>
                 )}
@@ -214,6 +297,7 @@ export default function OrganizerContactFooter({
                     </label>
                     <input
                       id="inquiry-name"
+                      name="name"
                       type="text"
                       value={name}
                       onChange={(e) => {
@@ -238,6 +322,7 @@ export default function OrganizerContactFooter({
                     </label>
                     <input
                       id="inquiry-email"
+                      name="email"
                       type="email"
                       value={email}
                       onChange={(e) => {
@@ -262,6 +347,7 @@ export default function OrganizerContactFooter({
                     </label>
                     <textarea
                       id="inquiry-message"
+                      name="message"
                       rows={4}
                       value={message}
                       onChange={(e) => {
@@ -279,10 +365,20 @@ export default function OrganizerContactFooter({
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-crimson px-7 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:bg-crimson-bright sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+                    disabled={isSubmitting}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-sm bg-crimson px-7 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:bg-crimson-bright disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
                   >
-                    <Send className="h-4 w-4" />
-                    <span>Submit Inquiry</span>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        <span>Submit Inquiry</span>
+                      </>
+                    )}
                   </button>
                 </form>
               </div>
