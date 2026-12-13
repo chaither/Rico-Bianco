@@ -8,7 +8,9 @@ import { useReducedMotion } from 'motion/react';
  */
 export function useParallaxSafe() {
   const prefersReduced = useReducedMotion();
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : false,
+  );
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');

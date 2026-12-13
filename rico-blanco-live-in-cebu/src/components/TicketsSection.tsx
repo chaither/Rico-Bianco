@@ -46,8 +46,8 @@ function StandardTierCard({
         onClick={onSelect}
         className={`flex h-full cursor-pointer flex-col justify-between rounded-sm border transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1 ${borderClass}`}
       >
-        <div className={`${accented ? 'border-t-2 border-crimson' : ''} p-8`}>
-          <div className="flex items-center justify-between gap-3">
+        <div className={`${accented ? 'border-t-2 border-crimson' : ''} p-5 sm:p-8`}>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <span
               className={`text-xs tracking-[0.18em] uppercase ${
                 accented
@@ -62,12 +62,12 @@ function StandardTierCard({
             </span>
           </div>
 
-          <div className="mt-5 flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-4xl font-bold text-cream uppercase">
+          <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 className="font-display text-3xl font-bold text-cream uppercase sm:text-4xl">
               {tier.name}
             </h3>
-            <div className="text-right">
-              <span className="font-display font-mono-tabular text-4xl font-bold text-cream">
+            <div className="sm:text-right">
+              <span className="font-display font-mono-tabular text-3xl font-bold text-cream sm:text-4xl">
                 {tier.illustrativePrice}
               </span>
               <p className="text-[10px] tracking-wider text-cream-muted uppercase">
@@ -93,9 +93,9 @@ function StandardTierCard({
         </div>
 
         <div
-          className={`flex flex-wrap items-center justify-between gap-4 border-t ${
+          className={`flex flex-col items-stretch justify-between gap-3 border-t sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 ${
             accented ? 'border-dashed border-cream/15' : 'border-cream/10'
-          } bg-[#0C0C0C] px-8 py-5`}
+          } bg-[#0C0C0C] px-5 py-4 sm:px-8 sm:py-5`}
         >
           <span className="text-xs text-cream-muted">
             Includes: <strong className="text-cream">{tier.keepsakeIncluded}</strong>
@@ -106,7 +106,7 @@ function StandardTierCard({
               e.stopPropagation();
               onOpenInfo();
             }}
-            className={`inline-flex min-h-[40px] items-center gap-2 rounded-sm border border-cream/25 px-4 py-2 text-xs font-semibold tracking-wider text-cream uppercase transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright ${
+            className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-sm border border-cream/25 px-4 py-2 text-xs font-semibold tracking-wider text-cream uppercase transition-colors whitespace-nowrap sm:min-h-[40px] sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright ${
               accented
                 ? 'hover:border-crimson-bright hover:bg-crimson'
                 : 'hover:border-cream/60 hover:bg-charcoal-elevated'
@@ -134,7 +134,7 @@ export default function TicketsSection({
   return (
     <section
       id="tickets"
-      className="relative overflow-hidden border-t border-cream/10 bg-charcoal py-24 lg:py-32"
+      className="relative overflow-hidden border-t border-cream/10 bg-charcoal py-16 sm:py-24 lg:py-32"
     >
       {/* Subtle Drifting Background Watermark */}
       <ParallaxWatermark
@@ -144,14 +144,14 @@ export default function TicketsSection({
         className="absolute top-10 inset-x-0 z-0 text-[12vw] text-cream/[0.025]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-6">
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-cream/12 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.2em] text-crimson-bright uppercase">
               03 · Proposed Ticket Experiences
             </p>
-            <h2 className="font-display mt-3 text-balance text-5xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
+            <h2 className="font-display mt-3 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
               Choose Your Experience.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-cream-muted sm:text-base">
@@ -164,7 +164,7 @@ export default function TicketsSection({
           <button
             type="button"
             onClick={() => onOpenTicketInfo(activeTier)}
-            className="inline-flex min-h-[44px] items-center gap-2.5 self-start rounded-sm border border-cream/25 bg-obsidian px-6 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:border-crimson-bright whitespace-nowrap shrink-0 md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 self-start rounded-sm border border-cream/25 bg-obsidian px-6 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:border-crimson-bright whitespace-nowrap shrink-0 sm:w-auto md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
           >
             <Info className="h-4 w-4 text-crimson-bright" />
             <span>Ticket Information</span>
@@ -172,7 +172,7 @@ export default function TicketsSection({
         </div>
 
         {/* Distinct Ticket Experience Layouts */}
-        <div className="mt-14 space-y-8">
+        <div className="mt-10 space-y-6 sm:mt-14 sm:space-y-8">
           {/* FEATURED: PLATINUM VIP — Bespoke Full-Width Collector Pass */}
           <ParallaxFloat offset={16}>
             <motion.article
@@ -189,9 +189,9 @@ export default function TicketsSection({
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 {/* Main Ticket Body */}
-                <div className="p-8 sm:p-10 lg:col-span-8">
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cream/12 pb-5">
-                    <span className="text-xs font-semibold tracking-[0.2em] text-crimson-bright uppercase">
+                <div className="p-5 sm:p-8 md:p-10 lg:col-span-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/12 pb-4 sm:gap-4 sm:pb-5">
+                    <span className="text-xs font-semibold tracking-[0.18em] text-crimson-bright uppercase sm:tracking-[0.2em]">
                       Collector Stage-Front Tier · Premier Experience
                     </span>
                     <span className="font-mono-tabular text-xs text-cream-muted">
@@ -199,15 +199,15 @@ export default function TicketsSection({
                     </span>
                   </div>
 
-                  <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                  <div className="mt-5 flex flex-col justify-between gap-4 sm:mt-6 sm:flex-row sm:items-end">
                     <div>
-                      <h3 className="font-display text-4xl font-bold tracking-tight text-cream uppercase sm:text-5xl">
+                      <h3 className="font-display text-3xl font-bold tracking-tight text-cream uppercase sm:text-5xl">
                         {platinumTier.name}
                       </h3>
                       <p className="mt-2 text-sm text-cream-muted">{platinumTier.viewingZone}</p>
                     </div>
                     <div className="sm:text-right">
-                      <p className="font-display font-mono-tabular text-5xl font-bold text-cream sm:text-6xl">
+                      <p className="font-display font-mono-tabular text-4xl font-bold text-cream sm:text-6xl">
                         {platinumTier.illustrativePrice}
                       </p>
                       <p className="mt-1 text-[11px] tracking-[0.16em] text-cream-muted uppercase">
@@ -227,7 +227,7 @@ export default function TicketsSection({
                 </div>
 
                 {/* Perforated Collector Stub */}
-                <div className="flex flex-col justify-between border-t border-dashed border-cream/20 bg-[#0A0607] p-8 lg:col-span-4 lg:border-t-0 lg:border-l">
+                <div className="flex flex-col justify-between border-t border-dashed border-cream/20 bg-[#0A0607] p-5 sm:p-8 lg:col-span-4 lg:border-t-0 lg:border-l">
                   <div>
                     <p className="font-mono-tabular text-xs tracking-[0.2em] text-crimson-bright uppercase">
                       Stub 03 · Section P-VIP

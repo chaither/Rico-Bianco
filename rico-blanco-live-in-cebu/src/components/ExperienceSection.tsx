@@ -24,7 +24,7 @@ function ExperienceChapterRow({ chapter, index }: ExperienceChapterRowProps) {
   return (
     <div
       ref={rowRef}
-      className="relative flex min-h-[76vh] w-full items-center overflow-hidden border-t border-cream/10 bg-obsidian"
+      className="relative flex min-h-[60svh] w-full items-center overflow-hidden border-t border-cream/10 bg-obsidian md:min-h-[76vh]"
     >
       {/* Full-Bleed Spring-Damped Parallax Background Photo */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -58,15 +58,15 @@ function ExperienceChapterRow({ chapter, index }: ExperienceChapterRowProps) {
       <motion.span
         aria-hidden="true"
         style={enableParallax ? { y: watermarkY } : undefined}
-        className={`font-display pointer-events-none absolute z-10 select-none text-[18rem] font-bold leading-none text-cream/[0.045] will-change-transform lg:text-[26rem] ${
-          isReversed ? 'left-6 lg:left-16' : 'right-6 lg:right-16'
+        className={`font-display pointer-events-none absolute z-10 select-none text-[10rem] font-bold leading-none text-cream/[0.045] will-change-transform sm:text-[16rem] lg:text-[26rem] ${
+          isReversed ? 'left-4 sm:left-6 lg:left-16' : 'right-4 sm:right-6 lg:right-16'
         }`}
       >
         {chapter.index}
       </motion.span>
 
       {/* Editorial Narrative Foreground with Counter-Depth */}
-      <div className="relative z-20 mx-auto w-full max-w-[1280px] px-6 py-24 lg:py-32">
+      <div className="relative z-20 mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
         <div
           className={`flex flex-col ${
             isReversed ? 'lg:items-end lg:text-right' : 'lg:items-start'
@@ -90,7 +90,7 @@ function ExperienceChapterRow({ chapter, index }: ExperienceChapterRowProps) {
               <span className="text-cream">{chapter.kicker}</span>
             </div>
 
-            <h3 className="font-display mt-4 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.98] sm:text-5xl lg:text-6xl">
+            <h3 className="font-display mt-4 text-balance text-3xl font-bold tracking-tight text-cream uppercase leading-[0.98] sm:text-5xl lg:text-6xl">
               {chapter.title}
             </h3>
 
@@ -121,7 +121,7 @@ export default function ExperienceSection() {
   return (
     <section id="experience" className="border-t border-cream/10 bg-obsidian">
       {/* Section Intro Banner */}
-      <div className="mx-auto max-w-[1280px] px-6 py-20 lg:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -133,7 +133,7 @@ export default function ExperienceSection() {
             <p className="text-xs font-medium tracking-[0.2em] text-crimson-bright uppercase">
               02 · Concert Experience
             </p>
-            <h2 className="font-display mt-3 text-balance text-5xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
+            <h2 className="font-display mt-3 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
               Built for Arena Scale.
             </h2>
           </div>

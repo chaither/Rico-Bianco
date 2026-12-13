@@ -48,7 +48,7 @@ export default function TicketInfoModal({
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ticket-info-modal-title"
@@ -67,7 +67,7 @@ export default function TicketInfoModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-            className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-cream/18 bg-charcoal p-6 sm:p-8"
+            className="relative z-10 max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-sm border border-cream/18 bg-charcoal p-4 sm:p-8"
           >
             <div className="flex items-start justify-between gap-4 border-b border-cream/12 pb-5">
               <div>
@@ -106,7 +106,7 @@ export default function TicketInfoModal({
             </div>
 
             <div className="mt-6">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-xs font-semibold tracking-wider text-cream-muted uppercase">
                   Proposed 10,000-Capacity Breakdown
                 </h4>
@@ -130,7 +130,7 @@ export default function TicketInfoModal({
                         </p>
                         <p className="text-xs text-cream-muted">{tier.viewingZone}</p>
                       </div>
-                      <div className="flex items-center gap-6 sm:text-right">
+                      <div className="flex items-center justify-between gap-4 sm:justify-end sm:gap-6 sm:text-right">
                         <div>
                           <p className="text-[11px] text-cream-muted uppercase">Allocation</p>
                           <p className="font-mono-tabular text-sm font-semibold text-cream">

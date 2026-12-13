@@ -80,7 +80,7 @@ export default function Navbar() {
           : 'border-b border-transparent bg-gradient-to-b from-obsidian/90 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-6">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:gap-8 sm:px-6">
         {/* Brand Wordmark */}
         <a
           href="#top"
@@ -156,42 +156,53 @@ export default function Navbar() {
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="border-t border-cream/10 bg-obsidian/98 px-6 py-5 md:hidden"
-          >
-            <div className="flex flex-col gap-2">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeHref === link.href;
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.href);
-                    }}
-                    className={`flex min-h-[44px] items-center border-b border-cream/8 text-base font-medium transition-colors hover:text-crimson-bright ${
-                      isActive ? 'text-crimson-bright' : 'text-cream'
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => handleNavClick('#contact')}
-                className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-sm bg-crimson px-5 py-3 text-sm font-semibold tracking-wider text-cream uppercase transition-colors hover:bg-crimson-bright"
-              >
-                Inquire
-              </button>
-            </div>
-          </motion.nav>
+          <>
+            <motion.div
+              aria-hidden="true"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-x-0 top-16 bottom-0 bg-black/70 backdrop-blur-xs md:hidden"
+            />
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="relative max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-cream/10 bg-obsidian/98 px-4 py-5 sm:px-6 md:hidden"
+            >
+              <div className="flex flex-col gap-1">
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeHref === link.href;
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(link.href);
+                      }}
+                      className={`flex min-h-[44px] items-center border-b border-cream/8 text-base font-medium transition-colors hover:text-crimson-bright ${
+                        isActive ? 'text-crimson-bright' : 'text-cream'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('#contact')}
+                  className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-sm bg-crimson px-5 py-3 text-sm font-semibold tracking-wider text-cream uppercase transition-colors hover:bg-crimson-bright"
+                >
+                  Inquire
+                </button>
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>

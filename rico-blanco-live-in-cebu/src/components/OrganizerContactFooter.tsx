@@ -89,9 +89,9 @@ export default function OrganizerContactFooter({
   return (
     <>
       {/* ORGANIZER & CONTACT FORM */}
-      <section id="contact" className="border-t border-cream/10 bg-charcoal py-24 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-6">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <section id="contact" className="border-t border-cream/10 bg-charcoal py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Organizer Info & Social Channels */}
             <div className="lg:col-span-5">
               <p className="text-xs font-medium tracking-[0.2em] text-crimson-bright uppercase">
@@ -101,8 +101,10 @@ export default function OrganizerContactFooter({
                 Connect With the Production Desk.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-cream-muted">
-                Golden Stage Events is the proposed organizer focused on delivering disciplined
-                live entertainment, acoustic excellence, and memorable concert experiences in Cebu.
+                Golden Stage Events—led by Event Planner{' '}
+                <span className="font-medium text-cream">Nathaniel</span>—is the proposed organizer
+                focused on delivering disciplined live entertainment, acoustic excellence, and
+                memorable concert experiences in Cebu.
               </p>
 
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -128,8 +130,14 @@ export default function OrganizerContactFooter({
 
               <div className="mt-8 space-y-3 border-t border-cream/10 pt-6 text-sm text-cream-muted">
                 <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-crimson-bright" />
-                  <span>inquiries@goldenstageevents.ph (Proposed Desk)</span>
+                  <span className="text-xs font-semibold tracking-[0.16em] text-crimson-bright uppercase">
+                    Event Planner:
+                  </span>
+                  <span className="font-medium text-cream">Nathaniel</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-crimson-bright" />
+                  <span className="break-all">inquiries@goldenstageevents.ph (Proposed Desk)</span>
                 </div>
                 <p className="text-xs text-cream-muted/80">
                   Submitting an inquiry registers interest only and does not book tickets.
@@ -140,7 +148,7 @@ export default function OrganizerContactFooter({
                 <p className="text-xs font-semibold tracking-wider text-cream-muted uppercase">
                   Official Channels (Placeholder Links)
                 </p>
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {SOCIAL_LINKS.map((social) => (
                     <button
                       key={social.id}
@@ -150,10 +158,10 @@ export default function OrganizerContactFooter({
                           `${social.label} (${social.handle}) channel links will go live upon official event confirmation.`,
                         )
                       }
-                      className="flex flex-col items-start rounded-sm border border-cream/12 bg-obsidian px-4 py-3 text-left transition-colors hover:border-crimson-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
+                      className="flex min-h-[48px] flex-col items-start rounded-sm border border-cream/12 bg-obsidian px-4 py-3 text-left transition-colors hover:border-crimson-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
                     >
                       <span className="text-xs font-semibold text-cream">{social.label}</span>
-                      <span className="mt-0.5 text-xs text-cream-muted">{social.handle}</span>
+                      <span className="mt-0.5 break-all text-xs text-cream-muted">{social.handle}</span>
                     </button>
                   ))}
                 </div>
@@ -169,7 +177,7 @@ export default function OrganizerContactFooter({
             <div className="lg:col-span-7">
               <div
                 id="inquiry-form-card"
-                className="rounded-sm border border-cream/12 bg-obsidian p-6 sm:p-10"
+                className="rounded-sm border border-cream/12 bg-obsidian p-5 sm:p-10"
               >
                 <h3 className="font-display text-3xl font-bold text-cream uppercase">
                   Event Inquiry Form
@@ -214,7 +222,7 @@ export default function OrganizerContactFooter({
                       }}
                       placeholder="Your full name"
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-2 w-full rounded-sm border border-cream/15 bg-charcoal px-4 py-3 text-sm text-cream placeholder-[#6B6B6B] transition-colors focus:border-crimson-bright focus:outline-none"
+                      className="mt-2 w-full rounded-sm border border-cream/15 bg-charcoal px-4 py-3 text-base text-cream placeholder-[#6B6B6B] transition-colors focus:border-crimson-bright focus:outline-none sm:text-sm"
                     />
                     {errors.name && (
                       <p className="mt-1.5 text-xs text-[#EF4444]">{errors.name}</p>
@@ -238,7 +246,7 @@ export default function OrganizerContactFooter({
                       }}
                       placeholder="you@example.com"
                       aria-invalid={Boolean(errors.email)}
-                      className="mt-2 w-full rounded-sm border border-cream/15 bg-charcoal px-4 py-3 text-sm text-cream placeholder-[#6B6B6B] transition-colors focus:border-crimson-bright focus:outline-none"
+                      className="mt-2 w-full rounded-sm border border-cream/15 bg-charcoal px-4 py-3 text-base text-cream placeholder-[#6B6B6B] transition-colors focus:border-crimson-bright focus:outline-none sm:text-sm"
                     />
                     {errors.email && (
                       <p className="mt-1.5 text-xs text-[#EF4444]">{errors.email}</p>
@@ -262,7 +270,7 @@ export default function OrganizerContactFooter({
                       }}
                       placeholder="Share your inquiry regarding sponsorship, updates, or proposed ticket categories..."
                       aria-invalid={Boolean(errors.message)}
-                      className="mt-2 w-full rounded-sm border border-cream/15 bg-charcoal px-4 py-3 text-sm text-cream placeholder-[#6B6B6B] transition-colors focus:border-crimson-bright focus:outline-none"
+                      className="mt-2 w-full rounded-sm border border-cream/15 bg-charcoal px-4 py-3 text-base text-cream placeholder-[#6B6B6B] transition-colors focus:border-crimson-bright focus:outline-none sm:text-sm"
                     />
                     {errors.message && (
                       <p className="mt-1.5 text-xs text-[#EF4444]">{errors.message}</p>
@@ -284,8 +292,8 @@ export default function OrganizerContactFooter({
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-cream/12 bg-obsidian py-12">
-        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 px-6 md:flex-row md:items-end">
+      <footer className="border-t border-cream/12 bg-obsidian py-10 pb-[calc(2.5rem+env(safe-area-inset-bottom))] sm:py-12">
+        <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-end">
           <div>
             <p className="font-display text-sm font-semibold tracking-[0.2em] text-crimson-bright uppercase">
               GOLDEN STAGE EVENTS
@@ -294,7 +302,7 @@ export default function OrganizerContactFooter({
               RICO BLANCO LIVE IN CEBU
             </p>
             <p className="mt-1 text-xs font-medium tracking-[0.18em] text-cream-muted uppercase">
-              ONE-NIGHT CONCERT EXPERIENCE.
+              ONE-NIGHT CONCERT EXPERIENCE · PLANNED BY NATHANIEL.
             </p>
           </div>
 

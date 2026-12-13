@@ -42,7 +42,7 @@ export default function HeroSection() {
     <section
       id="top"
       ref={heroRef}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-obsidian pt-24 pb-10 md:pt-28 md:pb-12"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-obsidian pt-20 pb-8 sm:pt-24 sm:pb-10 md:pt-28 md:pb-12"
     >
       {/* PLANE 1: Background Concert Arena Image */}
       <motion.div
@@ -100,8 +100,8 @@ export default function HeroSection() {
       <div className="concert-grain pointer-events-none absolute inset-0 z-10 opacity-75" />
 
       {/* PLANE 4: Foreground Subject + Oversized Editorial Typography */}
-      <div className="relative z-20 mx-auto my-auto w-full max-w-[1280px] px-6 py-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-20 mx-auto my-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Oversized Display Typography Column */}
           <motion.div
             style={
@@ -132,7 +132,7 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
-              className="font-display text-balance text-6xl font-bold tracking-tight text-cream uppercase leading-[0.88] sm:text-8xl lg:text-[7.75rem]"
+              className="font-display text-balance text-5xl font-bold tracking-tight text-cream uppercase leading-[0.88] sm:text-7xl md:text-8xl lg:text-[7.75rem]"
             >
               Rico
               <br />
@@ -143,9 +143,9 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.16, ease: EDITORIAL_EASE }}
-              className="mt-4 flex flex-wrap items-baseline gap-4"
+              className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1.5"
             >
-              <span className="font-display text-3xl font-semibold tracking-[0.16em] text-crimson-bright uppercase sm:text-4xl">
+              <span className="font-display text-2xl font-semibold tracking-[0.16em] text-crimson-bright uppercase sm:text-4xl">
                 Live in Cebu
               </span>
               <span className="text-xs font-medium tracking-[0.16em] text-cream-muted uppercase">
@@ -168,12 +168,12 @@ export default function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.32, ease: EDITORIAL_EASE }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
               <button
                 type="button"
                 onClick={() => scrollToSelector('#artist')}
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-sm bg-crimson px-7 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:bg-crimson-bright whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-sm bg-crimson px-6 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:bg-crimson-bright whitespace-nowrap shrink-0 sm:w-auto sm:px-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
               >
                 <span>Explore the Event</span>
                 <ArrowDownRight className="h-4 w-4" />
@@ -182,7 +182,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollToSelector('#tickets')}
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-sm border border-cream/25 bg-charcoal/80 px-7 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:border-cream/65 hover:bg-charcoal-elevated whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-sm border border-cream/25 bg-charcoal/80 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors duration-150 hover:border-cream/65 hover:bg-charcoal-elevated whitespace-nowrap shrink-0 sm:w-auto sm:px-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright"
               >
                 <Ticket className="h-4 w-4 text-crimson-bright" />
                 <span>View Tickets</span>
@@ -202,8 +202,22 @@ export default function HeroSection() {
             transition={{ duration: 0.85, delay: 0.14, ease: EDITORIAL_EASE }}
             className="will-change-transform lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-sm border border-cream/12 bg-charcoal shadow-2xl shadow-black/60">
-              <div className="aspect-[4/3] w-full overflow-hidden lg:aspect-[4/5]">
+            <div className="relative overflow-hidden rounded-sm border border-cream/12 bg-gradient-to-b from-[#1E090C] via-[#12080A] to-obsidian shadow-2xl shadow-black/60">
+              {/* Atmospheric crimson spotlight & stage haze behind the artist cutout */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(198,40,53,0.42),rgba(143,16,27,0.14)_48%,transparent_75%)]"
+              />
+              {!smokeError && (
+                <img
+                  src={CONCERT_IMAGES.stageSmokeCrimson}
+                  alt=""
+                  aria-hidden="true"
+                  referrerPolicy="no-referrer"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-screen"
+                />
+              )}
+              <div className="relative aspect-[4/5] max-h-[520px] w-full overflow-hidden lg:max-h-none">
                 {!stageSubjectError ? (
                   <motion.img
                     style={
@@ -211,11 +225,11 @@ export default function HeroSection() {
                         ? { y: subjectImgY, scale: subjectImgScale }
                         : undefined
                     }
-                    src={CONCERT_IMAGES.heroStage}
-                    alt="Live rock concert performance under crimson and warm tungsten stage lighting"
+                    src={CONCERT_IMAGES.heroArtist}
+                    alt="Rico Blanco Live in Cebu featured artist portrait"
                     referrerPolicy="no-referrer"
                     onError={() => setStageSubjectError(true)}
-                    className="h-full w-full object-cover object-center will-change-transform"
+                    className="h-full w-full object-contain object-bottom px-2 pt-5 drop-shadow-[0_18px_36px_rgba(0,0,0,0.85)] will-change-transform"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-charcoal">
@@ -223,11 +237,11 @@ export default function HeroSection() {
                   </div>
                 )}
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:gap-4 sm:p-5">
                 <div>
                   <p className="text-[11px] font-medium tracking-[0.18em] text-crimson-bright uppercase">
-                    Visual Concept
+                    Featured Headliner
                   </p>
                   <p className="mt-1 text-sm font-medium text-cream">
                     Vintage Rock Arena Experience · 10,000 Guests
@@ -241,7 +255,7 @@ export default function HeroSection() {
       </div>
 
       {/* Bottom Scroll Indicator & Transition Strip */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1280px] items-center justify-between gap-6 border-t border-cream/10 px-6 pt-5">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 border-t border-cream/10 px-4 pt-4 sm:gap-6 sm:px-6 sm:pt-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-cream-muted">
           <span>
             Proposed Venue:{' '}

@@ -21,7 +21,7 @@ export default function ScheduleSection() {
   return (
     <section
       id="schedule"
-      className="relative overflow-hidden border-t border-cream/10 bg-obsidian py-24 lg:py-32"
+      className="relative overflow-x-clip border-t border-cream/10 bg-obsidian py-16 sm:py-24 lg:py-32"
     >
       {/* Subtle Drifting Watermark */}
       <ParallaxWatermark
@@ -31,15 +31,15 @@ export default function ScheduleSection() {
         className="absolute top-12 inset-x-0 z-0 text-[12vw] text-cream/[0.02]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sticky Header Column */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-24">
               <p className="text-xs font-medium tracking-[0.2em] text-crimson-bright uppercase">
                 04 · Concert Timeline
               </p>
-              <h2 className="font-display mt-3 text-balance text-5xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
+              <h2 className="font-display mt-3 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
                 One Night. One Unforgettable Show.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-cream-muted">
@@ -86,7 +86,7 @@ export default function ScheduleSection() {
                     delay: idx * 0.04,
                     ease: EDITORIAL_EASE,
                   }}
-                  className={`relative rounded-sm border p-6 transition-colors duration-200 sm:p-7 ${
+                  className={`relative rounded-sm border p-4 transition-colors duration-200 sm:p-7 ${
                     item.isMainSet
                       ? 'border-crimson-bright bg-[#160A0C]'
                       : 'border-cream/12 bg-charcoal hover:border-cream/28'
@@ -134,7 +134,7 @@ export default function ScheduleSection() {
                         alt={`${item.title} atmosphere`}
                         speed={9}
                         scaleRange={[1.14, 1.05]}
-                        className="aspect-[16/7] w-full bg-obsidian"
+                        className="aspect-[16/9] w-full bg-obsidian sm:aspect-[16/7]"
                         imgClassName="h-full w-full object-cover opacity-85"
                       />
                     </div>

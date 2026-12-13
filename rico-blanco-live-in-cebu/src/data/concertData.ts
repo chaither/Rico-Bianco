@@ -1,7 +1,9 @@
 export const CONCERT_IMAGES = {
   heroStage: '/src/assets/images/hero_concert_stage_1797026924133.jpg',
+  heroArtist: '/src/assets/images/rico_blanco_hero.png',
   stageSmokeCrimson: '/src/assets/images/stage_smoke_crimson_1797027747839.jpg',
   artistMicGuitar: '/src/assets/images/artist_mic_guitar_1797027748211.jpg',
+  artistPortrait: '/src/assets/images/rico_blanco_portrait.jpg',
   aboutCrowd: '/src/assets/images/about_live_crowd_1797026924293.jpg',
   experienceRig: '/src/assets/images/experience_stage_rig_1797026924704.jpg',
   merchKeepsake: '/src/assets/images/merch_keepsake_box_1797026924567.jpg',
@@ -43,9 +45,9 @@ export const EVENT_DETAILS: EventDetailItem[] = [
   },
   {
     id: 'organizer',
-    label: 'Organizer',
+    label: 'Organizer & Planner',
     value: 'Golden Stage Events',
-    note: 'Production & hospitality',
+    note: 'Event Planner: Nathaniel',
   },
   {
     id: 'stay',

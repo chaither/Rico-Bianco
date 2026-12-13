@@ -10,8 +10,8 @@ import {
 
 function CustomEventPosterArtwork() {
   return (
-    <div className="relative flex h-full w-full items-center justify-center bg-[#141414] p-8">
-      <div className="relative flex aspect-[3/4] w-full max-w-[260px] flex-col justify-between overflow-hidden rounded-xs border border-cream/20 bg-cream p-6 text-obsidian shadow-2xl">
+    <div className="relative flex h-full w-full items-center justify-center bg-[#141414] p-4 sm:p-8">
+      <div className="relative flex aspect-[3/4] w-full max-w-[220px] flex-col justify-between overflow-hidden rounded-xs border border-cream/20 bg-cream p-4 text-obsidian shadow-2xl sm:max-w-[260px] sm:p-6">
         <div>
           <p className="text-[9px] font-semibold tracking-[0.22em] text-crimson uppercase">
             Golden Stage Events
@@ -76,7 +76,7 @@ export default function MerchSection() {
   return (
     <section
       id="merchandise"
-      className="relative overflow-hidden border-t border-cream/10 bg-obsidian py-24 lg:py-36"
+      className="relative overflow-hidden border-t border-cream/10 bg-obsidian py-16 sm:py-24 lg:py-36"
     >
       {/* Subtle Drifting Background Watermark */}
       <ParallaxWatermark
@@ -86,13 +86,13 @@ export default function MerchSection() {
         className="absolute top-12 inset-x-0 z-0 text-[12vw] text-cream/[0.025]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-6">
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 border-b border-cream/12 pb-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.2em] text-crimson-bright uppercase">
               06 · Souvenirs &amp; Merchandise Concepts
             </p>
-            <h2 className="font-display mt-3 text-balance text-5xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
+            <h2 className="font-display mt-3 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl">
               Take Home the Memory.
             </h2>
           </div>
@@ -103,7 +103,7 @@ export default function MerchSection() {
         </div>
 
         {/* Staggered Asymmetric Editorial Composition with Opposing Parallax Columns */}
-        <div className="mt-16 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:mt-16 sm:gap-12 md:grid-cols-12 md:gap-10">
           {MERCH_ITEMS.map((item, idx) => {
             const isWide = idx === 0 || idx === 3;
             const colSpan = isWide ? 'md:col-span-7' : 'md:col-span-5';
@@ -164,7 +164,7 @@ export default function MerchSection() {
                       <p className="text-xs font-medium tracking-[0.18em] text-crimson-bright uppercase">
                         {item.edition}
                       </p>
-                      <h3 className="font-display mt-1 text-3xl font-bold text-cream uppercase">
+                      <h3 className="font-display mt-1 text-2xl font-bold text-cream uppercase sm:text-3xl">
                         {item.name}
                       </h3>
                     </div>

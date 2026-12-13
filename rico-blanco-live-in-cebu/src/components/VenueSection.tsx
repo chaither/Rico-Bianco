@@ -32,7 +32,7 @@ export default function VenueSection() {
       {/* Immersive Photographic Venue Header with Spring Parallax */}
       <div
         ref={headerRef}
-        className="relative flex min-h-[56vh] items-end overflow-hidden border-b border-cream/10 bg-obsidian py-16 lg:py-24"
+        className="relative flex min-h-[44svh] items-end overflow-hidden border-b border-cream/10 bg-obsidian py-12 sm:py-16 md:min-h-[56vh] lg:py-24"
       >
         <div className="pointer-events-none absolute inset-0 z-0">
           <ParallaxImage
@@ -46,7 +46,7 @@ export default function VenueSection() {
         </div>
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-charcoal via-obsidian/65 to-obsidian/80" />
 
-        <div className="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-8 px-6 md:flex-row md:items-end">
+        <div className="relative z-20 mx-auto flex w-full max-w-[1280px] flex-col justify-between gap-6 px-4 sm:gap-8 sm:px-6 md:flex-row md:items-end">
           <motion.div
             style={enableParallax ? { y: titleY } : undefined}
             initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export default function VenueSection() {
             <p className="text-xs font-medium tracking-[0.2em] text-crimson-bright uppercase">
               05 · Proposed Venue &amp; Destination
             </p>
-            <h2 className="font-display mt-3 text-balance text-5xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl lg:text-7xl">
+            <h2 className="font-display mt-3 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.94] sm:text-6xl lg:text-7xl">
               SM Seaside Cebu Arena.
             </h2>
             <p className="mt-3 text-base text-cream-muted sm:text-lg">
@@ -71,7 +71,7 @@ export default function VenueSection() {
             href="https://www.google.com/maps/search/?api=1&query=SM+Seaside+City+Cebu+South+Road+Properties"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center gap-2.5 self-start rounded-sm bg-crimson px-6 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors hover:bg-crimson-bright whitespace-nowrap shrink-0 md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 self-start rounded-sm bg-crimson px-6 py-3 text-xs font-semibold tracking-[0.16em] text-cream uppercase transition-colors hover:bg-crimson-bright whitespace-nowrap shrink-0 sm:w-auto md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
           >
             <span>Get Directions</span>
             <ExternalLink className="h-4 w-4" />
@@ -80,7 +80,7 @@ export default function VenueSection() {
       </div>
 
       {/* Location Map & Approach Routes */}
-      <div className="mx-auto max-w-[1280px] px-6 py-20 lg:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 sm:py-20 lg:py-24">
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Interactive SRP Schematic Map */}
           <ParallaxFloat offset={18} className="lg:col-span-7">
@@ -91,7 +91,7 @@ export default function VenueSection() {
               transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
               className="flex h-full flex-col justify-between overflow-hidden rounded-sm border border-cream/12 bg-obsidian"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-cream/10 px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/10 px-4 py-3.5 sm:gap-3 sm:px-6 sm:py-4">
                 <div className="flex items-center gap-2 text-xs font-medium tracking-wider text-cream uppercase">
                   <Compass className="h-4 w-4 text-crimson-bright" />
                   <span>South Road Properties · Cebu City Approach</span>
@@ -101,10 +101,10 @@ export default function VenueSection() {
                 </span>
               </div>
 
-              <div className="relative flex-1 p-4 sm:p-6">
+              <div className="relative flex-1 p-3 sm:p-6">
                 <svg
                   viewBox="0 0 720 400"
-                  className="h-full min-h-[300px] w-full rounded-sm bg-[#0A0A0A]"
+                  className="aspect-[9/5] h-auto w-full rounded-sm bg-[#0A0A0A] lg:h-full lg:min-h-[300px]"
                   role="img"
                   aria-label="Schematic approach map showing SM Seaside Cebu Arena and NUSTAR Hotel Cebu along South Road Properties"
                 >
@@ -243,7 +243,7 @@ export default function VenueSection() {
                 </svg>
               </div>
 
-              <div className="border-t border-cream/10 bg-[#0A0A0A] px-6 py-4 text-xs text-cream-muted">
+              <div className="border-t border-cream/10 bg-[#0A0A0A] px-4 py-3.5 text-xs text-cream-muted sm:px-6 sm:py-4">
                 Venue &amp; hospitality details are proposed planning targets and do not imply a
                 confirmed booking.
               </div>
@@ -260,7 +260,7 @@ export default function VenueSection() {
               className="flex h-full flex-col justify-between gap-6"
             >
               <div className="space-y-4">
-                <div className="rounded-sm border border-cream/12 bg-obsidian p-6">
+                <div className="rounded-sm border border-cream/12 bg-obsidian p-4 sm:p-6">
                   <div className="flex items-start gap-3.5">
                     <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-crimson-bright" />
                     <div>
@@ -277,7 +277,7 @@ export default function VenueSection() {
                   </div>
                 </div>
 
-                <div className="rounded-sm border border-cream/12 bg-obsidian p-6">
+                <div className="rounded-sm border border-cream/12 bg-obsidian p-4 sm:p-6">
                   <div className="flex items-start gap-3.5">
                     <Hotel className="mt-0.5 h-5 w-5 shrink-0 text-cream-muted" />
                     <div>
@@ -295,7 +295,7 @@ export default function VenueSection() {
                 </div>
               </div>
 
-              <div className="rounded-sm border border-cream/12 bg-obsidian p-6">
+              <div className="rounded-sm border border-cream/12 bg-obsidian p-4 sm:p-6">
                 <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-cream uppercase">
                   <Navigation className="h-4 w-4 text-crimson-bright" />
                   <span>Approach Routes</span>
@@ -309,7 +309,7 @@ export default function VenueSection() {
                         key={route.id}
                         type="button"
                         onClick={() => setSelectedRouteId(route.id)}
-                        className={`rounded-sm border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright ${
+                        className={`min-h-[44px] rounded-sm border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap sm:min-h-[36px] sm:px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-bright ${
                           active
                             ? 'border-crimson-bright bg-crimson text-cream'
                             : 'border-cream/15 bg-charcoal text-cream-muted hover:border-cream/35 hover:text-cream'

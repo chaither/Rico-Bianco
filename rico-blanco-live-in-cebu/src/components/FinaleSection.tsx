@@ -26,7 +26,7 @@ export default function FinaleSection() {
     <section
       id="finale"
       ref={finaleRef}
-      className="relative flex min-h-[78vh] items-center justify-center overflow-hidden border-t border-cream/10 bg-obsidian py-28 text-center"
+      className="relative flex min-h-[62svh] items-center justify-center overflow-hidden border-t border-cream/10 bg-obsidian py-20 text-center sm:py-28 md:min-h-[78vh]"
     >
       {/* Spring-Damped Slow-Zoom Parallax Background */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -60,15 +60,15 @@ export default function FinaleSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
-        className="relative z-20 mx-auto max-w-4xl px-6 will-change-transform"
+        className="relative z-20 mx-auto max-w-4xl px-4 will-change-transform sm:px-6"
       >
         <p className="text-xs font-semibold tracking-[0.24em] text-crimson-bright uppercase">
           Golden Stage Events
         </p>
-        <h2 className="font-display mt-4 text-balance text-6xl font-bold tracking-tight text-cream uppercase leading-[0.9] sm:text-7xl lg:text-[6.5rem]">
+        <h2 className="font-display mt-4 text-balance text-4xl font-bold tracking-tight text-cream uppercase leading-[0.9] sm:text-6xl md:text-7xl lg:text-[6.5rem]">
           The Music Never Ends.
         </h2>
-        <p className="font-display mt-5 text-2xl font-medium tracking-[0.2em] text-cream uppercase sm:text-3xl">
+        <p className="font-display mt-4 text-xl font-medium tracking-[0.18em] text-cream uppercase sm:mt-5 sm:text-3xl sm:tracking-[0.2em]">
           Rico Blanco Live in Cebu
         </p>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-cream-muted sm:text-base">
@@ -76,11 +76,11 @@ export default function FinaleSection() {
           for confirmed date, artist, and authorized ticketing announcements.
         </p>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center sm:mt-10">
           <button
             type="button"
             onClick={handleInquiryScroll}
-            className="inline-flex min-h-[50px] items-center gap-3 rounded-sm bg-crimson px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-cream uppercase transition-colors duration-150 hover:bg-crimson-bright whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+            className="inline-flex min-h-[50px] w-full items-center justify-center gap-3 rounded-sm bg-crimson px-8 py-3.5 text-xs font-semibold tracking-[0.18em] text-cream uppercase transition-colors duration-150 hover:bg-crimson-bright whitespace-nowrap sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
           >
             <span>Event Inquiry</span>
             <ArrowDownRight className="h-4 w-4" />
