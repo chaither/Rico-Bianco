@@ -9,6 +9,7 @@ export const CONCERT_IMAGES = {
   experienceRig: '/src/assets/images/experience_stage_rig_1797026924704.jpg',
   merchKeepsake: '/src/assets/images/merch_keepsake_box_1797026924567.jpg',
   merchWristbandLanyard: '/src/assets/images/merch_lanyard_wristband_1797026925922.jpg',
+  merchCd: '/src/assets/images/rico_blanco_cd_souvenir.jpg',
   finaleCrowd: '/src/assets/images/finale_arena_crowd_1797027750030.jpg',
   organizerPortrait: '/src/assets/images/organizer_nathaniel.png',
 } as const;
@@ -292,48 +293,25 @@ export interface MerchItem {
   edition: string;
   description: string;
   tierNote: string;
+  highlights: string[];
   image?: string;
-  visualType: 'image' | 'poster';
+  visualType: 'cd';
 }
 
 export const MERCH_ITEMS: MerchItem[] = [
   {
-    id: 'wristbands',
-    name: 'Concert Wristbands',
-    edition: 'Jacquard Woven Edition',
+    id: 'rico-blanco-cd',
+    name: 'Rico Blanco Collector CD',
+    edition: 'Limited Live in Cebu Edition',
     description:
-      'Heavyweight black and deep crimson woven fabric wristbands finished with brushed bronze barrel locks.',
-    tierNote: 'Proposed for all ticket tiers · Subject to authorization',
-    image: CONCERT_IMAGES.merchWristbandLanyard,
-    visualType: 'image',
-  },
-  {
-    id: 'posters',
-    name: 'Event Posters',
-    edition: 'Archival Screen Print',
-    description:
-      '18×24 inch cream cotton stock poster rendered in vintage crimson and obsidian concert typography.',
-    tierNote: 'Limited commemorative concept · Subject to authorization',
-    visualType: 'poster',
-  },
-  {
-    id: 'lanyards',
-    name: 'Commemorative Lanyards',
-    edition: 'Embossed Metal Pass',
-    description:
-      'Satin-weave matte black neck strap paired with a brushed metallic commemorative Cebu credential.',
-    tierNote: 'Proposed for VIP & Platinum VIP · Subject to authorization',
-    image: CONCERT_IMAGES.merchWristbandLanyard,
-    visualType: 'image',
-  },
-  {
-    id: 'vip-box',
-    name: 'VIP Keepsakes',
-    edition: 'Collector Box Set',
-    description:
-      'Matte-black presentation folio housing a red-label vinyl-inspired print, woven band, and metal credential.',
-    tierNote: 'Proposed for Platinum VIP · Subject to authorization',
-    image: CONCERT_IMAGES.merchKeepsake,
-    visualType: 'image',
+      'A commemorative compact disc celebrating Rico Blanco Live in Cebu, housed in a matte-obsidian collector sleeve with crimson foil accents and a printed lyric booklet.',
+    tierNote: 'Exclusive CD keepsake concept · Subject to authorization',
+    highlights: [
+      'High-fidelity audio CD with crimson-and-obsidian disc label',
+      'Matte collector sleeve featuring Rico Blanco portrait artwork',
+      'Fold-out commemorative Cebu edition lyric & photo booklet',
+    ],
+    image: CONCERT_IMAGES.merchCd,
+    visualType: 'cd',
   },
 ];

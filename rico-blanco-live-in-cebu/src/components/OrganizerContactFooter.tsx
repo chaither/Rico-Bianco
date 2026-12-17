@@ -1,5 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { AlertCircle, CheckCircle2, Disc3, Loader2, Mail, Send, ShieldCheck } from 'lucide-react';
+import {
+  AlertCircle,
+  Award,
+  CheckCircle2,
+  Disc3,
+  Loader2,
+  Mail,
+  Send,
+  ShieldCheck,
+} from 'lucide-react';
 import { CONCERT_IMAGES } from '../data/concertData';
 
 const ORGANIZER_EMAIL = 'nathanieljurolan20@gmail.com';
@@ -171,6 +180,24 @@ export default function OrganizerContactFooter({
                 </div>
               </div>
 
+              {/* Official Event Sponsor Card */}
+              <div className="mt-4 flex items-center gap-4 rounded-sm border border-crimson/40 bg-gradient-to-r from-[#180A0C] via-obsidian to-obsidian p-4 sm:gap-5 sm:p-5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-sm border border-crimson/50 bg-crimson/15 text-crimson-bright">
+                  <Award className="h-6 w-6" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold tracking-[0.18em] text-crimson-bright uppercase">
+                    Official Event Sponsor
+                  </p>
+                  <h3 className="font-display mt-1 text-2xl font-bold text-cream uppercase">
+                    Erma Tan
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-cream-muted">
+                    Event Patron &amp; Official Sponsor · Rico Blanco Live in Cebu
+                  </p>
+                </div>
+              </div>
+    
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="rounded-sm border border-cream/12 bg-obsidian p-5">
                   <Disc3 className="h-5 w-5 text-crimson-bright" />
@@ -198,6 +225,12 @@ export default function OrganizerContactFooter({
                     Event Planner:
                   </span>
                   <span className="font-medium text-cream">Nathaniel</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-semibold tracking-[0.16em] text-crimson-bright uppercase">
+                    Event Sponsor:
+                  </span>
+                  <span className="font-medium text-cream">Erma Tan</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="h-4 w-4 shrink-0 text-crimson-bright" />
@@ -404,7 +437,7 @@ export default function OrganizerContactFooter({
               RICO BLANCO LIVE IN CEBU
             </p>
             <p className="mt-1 text-xs font-medium tracking-[0.18em] text-cream-muted uppercase">
-              ONE-NIGHT CONCERT EXPERIENCE · PLANNED BY NATHANIEL.
+              ONE-NIGHT CONCERT EXPERIENCE · PLANNED BY NATHANIEL · SPONSORED BY ERMA TAN.
             </p>
           </div>
         </div>

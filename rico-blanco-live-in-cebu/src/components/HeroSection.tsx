@@ -262,6 +262,10 @@ export default function HeroSection() {
             <strong className="font-medium text-cream">SM Seaside Cebu Arena</strong>
           </span>
           <span className="hidden sm:inline">
+            Event Sponsor:{' '}
+            <strong className="font-medium text-cream">Erma Tan</strong>
+          </span>
+          <span className="hidden md:inline">
             Artist Stay (Proposed):{' '}
             <strong className="font-medium text-cream">NUSTAR Hotel Cebu</strong>
           </span>
